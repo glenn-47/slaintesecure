@@ -33,6 +33,9 @@ def log_page():
     verifying is a GET link because it only reads data
     """
     entries = get_db().execute(
+        "SELECT audit_log.*, users.username FROM audit_log "
+        "LEFT JOIN users ON users.id = audit_log.user_id "
+        "ORDER BY audit_log.id DESC LIMIT ?",
         (PAGE_LIMIT,),
     ).fetchall()
     result = verify_chain() if request.args.get("verify") else None
